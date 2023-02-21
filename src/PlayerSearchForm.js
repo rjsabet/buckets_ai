@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+/* Implement changes to accept request */
 function App() {
   const [playerName, setPlayerName] = useState('');
   const [predictedPoints, setPredictedPoints] = useState('');
@@ -7,8 +8,10 @@ function App() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    /* Update URI for GET requests - Respect Cors */
+    /* Also set the URI to an AWS stack or a MERN stack */
     fetch('http://localhost:8000/predict', {
-      method: 'POST',
+      method: 'GET',
       headers: {
         'Content-Type': 'application/json'
       },
@@ -21,7 +24,7 @@ function App() {
     })
     .catch(error => console.error(error));
   };
-
+/* Be sure to handle button clicks separetly from listening events */
   const handleClick = () => {
     setButtonClicked(true);
   };
